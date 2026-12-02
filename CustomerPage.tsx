@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import styles from "./CustomerPage.module.css";
 
 type Order = {
   id: string;
@@ -70,7 +71,7 @@ function CustomerPage({ customerId }: { customerId: string }) {
   if (error || !customer) return <p>Noe gikk galt</p>;
 
   return (
-    <div className={isMobile ? "layout-mobile" : "layout-desktop"}>
+    <div className={isMobile ? styles.layoutMobile : styles.layoutDesktop}>
       <section>
         {isEditing ? (
           <>
@@ -89,7 +90,7 @@ function CustomerPage({ customerId }: { customerId: string }) {
       </section>
 
       <section>
-        <h2>Ordrer</h2>
+        <h2>Ordre</h2>
         <input aria-label="Søk" value={search} onChange={e => setSearch(e.target.value)} />
         <select aria-label="Status" value={status} onChange={e => setStatus(e.target.value)}>
           <option value="alle">Alle</option>
@@ -113,7 +114,7 @@ function CustomerPage({ customerId }: { customerId: string }) {
       </section>
 
       {selectedOrder && (
-        <div className="modal">
+        <div className={styles.modal}>
           <h2>Ordre {selectedOrder.id}</h2>
           <p>Produkt: {selectedOrder.product}</p>
           <p>Dato: {new Date(selectedOrder.date).toLocaleDateString("nb-NO")}</p>
@@ -124,3 +125,5 @@ function CustomerPage({ customerId }: { customerId: string }) {
     </div>
   );
 }
+
+export default CustomerPage;
